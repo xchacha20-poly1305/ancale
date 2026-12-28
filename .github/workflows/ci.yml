@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CGO_ENABLED: '0'
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            e2e/go.sum
+      - name: Check formatting and scripts
+        run: |
+          git ls-files -z '*.go' | xargs -0 gofmt -l > "$RUNNER_TEMP/unformatted"
+          cat "$RUNNER_TEMP/unformatted"
+          test ! -s "$RUNNER_TEMP/unformatted"
+          shellcheck e2e/*.sh dist/*.sh
+          pipx run --spec ruff==0.17.8 ruff check e2e
+      - name: Vet both Go modules
+        run: |
+          go vet ./...
+          go -C e2e vet ./...
+
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - name: Run all Go tests with Ghostty VT
+        run: |
+          go run dist/ghostty_lib.go linux-amd64 artifacts/lib/amd64/libghostty-vt.so
+          MYGO_GHOSTTY_VT="$PWD/artifacts/lib/amd64/libghostty-vt.so" go test ./...
+      - name: Cross-compile the other release targets
+        run: |
+          GOOS=linux GOARCH=arm64 go build -o /dev/null ./cmd/ancale
+          GOOS=darwin GOARCH=amd64 go build -o /dev/null ./cmd/ancale
+          GOOS=darwin GOARCH=arm64 go build -o /dev/null ./cmd/ancale
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            e2e/go.sum
+      - name: Run isolated Linux amd64 E2E
+        run: ./e2e/run.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e
+          path: artifacts/e2e/

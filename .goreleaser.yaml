@@ -1,0 +1,98 @@
+version: 2
+project_name: ancale
+dist: artifacts/release
+before:
+  hooks:
+    - bash dist/prepare.sh
+builds:
+  - id: linux
+    main: ./cmd/ancale
+    binary: ancale
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    goos: [linux]
+    goarch: [amd64, arm64]
+  - id: mac
+    main: ./cmd/ancale
+    binary: ancale
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    goos: [darwin]
+    goarch: [amd64, arm64]
+archives:
+  - id: linux
+    ids: [linux]
+    wrap_in_directory: true
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - dist/Trayscale-LICENSE
+      - dist/Ghostty-LICENSE
+      - dist/ancale.desktop
+      - artifacts/ancale.png
+      - src: 'artifacts/lib/{{ .Arch }}/libghostty-vt.so'
+        strip_parent: true
+  - id: mac
+    ids: [mac]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - dist/Info.plist
+      - dist/Trayscale-LICENSE
+      - dist/Ghostty-LICENSE
+      - artifacts/ancale.icns
+      - src: 'artifacts/lib/{{ .Arch }}/libghostty-vt.dylib'
+        strip_parent: true
+nfpms:
+  - id: pacman
+    ids: [linux]
+    package_name: ancale
+    file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [archlinux]
+    # nFPM includes the prerelease suffix in .PKGINFO only with an explicit epoch.
+    epoch: "0"
+    archlinux:
+      packager: Ancale contributors
+    maintainer: &maintainer Ancale contributors <xchacha20-poly1305@users.noreply.github.com>
+    homepage: &homepage https://github.com/xchacha20-poly1305/ancale
+    description: &description Native desktop client for Tailscale
+    dependencies: [gtk4>=4.14, libghostty-vt]
+    contents:
+      - &desktop
+        src: dist/ancale.desktop
+        dst: /usr/share/applications/ancale.desktop
+      - &icon
+        src: artifacts/ancale.png
+        dst: /usr/share/icons/hicolor/256x256/apps/ancale.png
+      - &license
+        src: dist/Trayscale-LICENSE
+        dst: /usr/share/licenses/ancale/Trayscale-LICENSE
+  - id: bundled
+    ids: [linux]
+    package_name: ancale
+    file_name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [deb, rpm]
+    maintainer: *maintainer
+    homepage: *homepage
+    description: *description
+    bindir: /usr/lib/ancale
+    overrides:
+      deb:
+        dependencies: ['libgtk-4-1 (>= 4.14)']
+      rpm:
+        dependencies: ['gtk4 >= 4.14']
+    contents:
+      - *desktop
+      - *icon
+      - *license
+      - src: dist/Ghostty-LICENSE
+        dst: /usr/share/licenses/ancale/Ghostty-LICENSE
+      - src: /usr/lib/ancale/ancale
+        dst: /usr/bin/ancale
+        type: symlink
+      - src: 'artifacts/lib/{{ .Arch }}/libghostty-vt.so'
+        dst: /usr/lib/ancale/libghostty-vt.so
+
+# GitHub Actions publishes the signed archives after E2E.
+release:
+  disable: true
+checksum:
+  disable: true

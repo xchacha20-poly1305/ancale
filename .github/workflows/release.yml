@@ -1,0 +1,100 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            e2e/go.sum
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.7
+          args: release --clean --skip=publish ${{ github.event_name == 'workflow_dispatch' && '--snapshot' || '' }}
+      - name: Exercise the installed amd64 package
+        run: ./e2e/run.sh artifacts/release/*amd64.deb
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e
+          path: artifacts/e2e/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          if-no-files-found: error
+          path: |
+            artifacts/release/*.deb
+            artifacts/release/*.rpm
+            artifacts/release/*.pkg.tar.*
+            artifacts/release/*_linux_*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac-input
+          if-no-files-found: error
+          path: artifacts/release/*_darwin_*.tar.gz
+
+  sign:
+    needs: package
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: mac-input
+          path: artifacts/release
+      - run: bash dist/sign-macos.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac
+          if-no-files-found: error
+          path: artifacts/release/*.app.zip
+
+  assemble:
+    needs: sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '{linux,mac}'
+          merge-multiple: true
+          path: packages
+      - name: Checksum final packages
+        working-directory: packages
+        run: |
+          files=(*)
+          test "${#files[@]}" -eq 10
+          sha256sum -- "${files[@]}" > SHA256SUMS
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: packages/
+      - name: Publish tag
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          if [[ ${GITHUB_REF_NAME%%+*} == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes "${flags[@]}" packages/*

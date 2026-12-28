@@ -1,0 +1,162 @@
+package main
+
+import (
+	"github.com/egoist/mygo"
+	_ "github.com/egoist/mygo/locales/ja"
+	_ "github.com/egoist/mygo/locales/pt-PT"
+	_ "github.com/egoist/mygo/locales/zh-Hans"
+)
+
+func translate(key string) string {
+	row, ok := translations[key]
+	if !ok {
+		return key
+	}
+	switch mygo.App.Locale() {
+	case "zh-Hans":
+		return row[0]
+	case "ja":
+		return row[1]
+	case "es":
+		return row[2]
+	case "pt":
+		return row[3]
+	}
+	return key
+}
+
+// Adapted from Trayscale v0.22.0 catalogs (MIT, see dist/Trayscale-LICENSE).
+// Columns: Simplified Chinese, Japanese, Spanish, Portuguese.
+var translations = map[string][4]string{
+	"About":         {"关于", "このアプリケーションについて", "Acerca de", "Sobre"},
+	"Accept DNS":    {"允许 DNS", "DNSを受け入れる", "Aceptar DNS", "Aceitar DNS"},
+	"Accept routes": {"允许路由", "ルートを受け入れる", "Aceptar rutas", "Aceitar rotas"},
+	"Account":       {"账号", "アカウント", "Cuenta", "Conta"},
+	"Active":        {"已激活", "アクティブ", "Activo", "Ativo"},
+	"Activity":      {"活动与流量", "アクティビティ", "Actividad", "Atividade"},
+	"Add IP Prefix": {"添加 IP 前缀", "IPプレフィックスを追加", "Añadir prefijo IP", "Adicionar prefixo IP"},
+	"Additional verification is required. Open the verification URL in your browser to continue.": {"需要额外验证。请在浏览器中打开验证链接以继续。", "追加の認証が必要です。続行するにはブラウザで認証URLを開いてください。", "Se requiere verificación adicional. Abra la URL de verificación en su navegador para continuar.", "É necessária verificação adicional. Abra a URL de verificação no navegador para continuar."},
+	"Admin Dashboard":             {"管理员面板", "管理ダッシュボード", "Panel de administración", "Painel de administração"},
+	"Advertise exit node":         {"宣告出口节点", "出口ノードをアドバタイズ", "Anunciar nodo de salida", "Anunciar nó de saída"},
+	"Advertised Routes":           {"宣告的路由", "アドバタイズされたルート", "Rutas anunciadas", "Rotas anunciadas"},
+	"Allow LAN access":            {"允许访问局域网", "LANアクセスを許可", "Permitir acceso a la LAN", "Permitir acesso à LAN"},
+	"Appearance":                  {"外观", "外観", "Apariencia", "Aparência"},
+	"Apply":                       {"应用", "適用", "Aplicar", "Aplicar"},
+	"Auto-save Received Files":    {"自动保存收到的文件", "受信ファイルを自動保存", "Guardar automáticamente los archivos recibidos", "Salvar automaticamente arquivos recebidos"},
+	"Bytes received":              {"收到的字节数", "受信バイト数", "Bytes recibidos", "Bytes recebidos"},
+	"Bytes sent":                  {"发送的字节数", "送信バイト数", "Bytes enviados", "Bytes enviados"},
+	"Cancel":                      {"取消", "キャンセル", "Cancelar", "Cancelar"},
+	"Captive portal detected":     {"检测到强制门户", "キャプティブポータルを検出", "Portal cautivo detectado", "Portal cativo detectado"},
+	"Change Control Server":       {"更换控制服务器", "コントロールサーバーを変更", "Cambiar servidor de control", "Alterar servidor de controle"},
+	"Choose folder":               {"选择文件夹", "フォルダを選択", "Elegir carpeta", "Escolher pasta"},
+	"Color Scheme":                {"配色方案", "カラースキーム", "Esquema de colores", "Esquema de cores"},
+	"Connect":                     {"连接", "接続", "Conectar", "Conectar"},
+	"Connected":                   {"已连接", "接続済み", "Conectado", "Conectado"},
+	"Connecting to":               {"正在连接到", "接続中:", "Conectando a", "Conectando a"},
+	"Copied":                      {"已复制", "コピー済み", "Copiado", "Copiado"},
+	"Copied to clipboard":         {"已复制到剪贴板", "クリップボードにコピーしました", "Copiado al portapapeles", "Copiado para a área de transferência"},
+	"Copy":                        {"复制", "コピー", "Copiar", "Copiar"},
+	"Copy FQDN":                   {"复制 FQDN", "FQDNをコピー", "Copiar FQDN", "Copiar FQDN"},
+	"Created at":                  {"创建时间", "作成日時", "Creado el", "Criado em"},
+	"DERP Latencies":              {"DERP 延迟", "DERPレイテンシ", "Latencias de DERP", "Latências de DERP"},
+	"Dark":                        {"深色", "ダーク", "Oscuro", "Escuro"},
+	"Default":                     {"默认", "デフォルト", "Predeterminado", "Padrão"},
+	"Delete":                      {"删除", "削除", "Eliminar", "Excluir"},
+	"Delete file?":                {"要删除文件吗？", "ファイルを削除しますか？", "¿Eliminar el archivo?", "Excluir o arquivo?"},
+	"Disable exit node":           {"禁用出口节点", "出口ノードを無効にする", "Desactivar nodo de salida", "Desativar nó de saída"},
+	"Disabled":                    {"已禁用", "無効", "Desactivado", "Desativado"},
+	"Disconnect":                  {"断开连接", "切断", "Desconectar", "Desconectar"},
+	"Enable exit node":            {"启用出口节点", "出口ノードを有効にする", "Activar nodo de salida", "Ativar nó de saída"},
+	"Enabled":                     {"已启用", "有効", "Activado", "Ativado"},
+	"Exit":                        {"出口", "出口", "Salida", "Saída"},
+	"Exit node":                   {"出口节点", "出口ノード", "Nodo de salida", "Nó de saída"},
+	"Failed to Mount SFTP":        {"挂载 SFTP 失败", "SFTPのマウントに失敗しました", "Error al montar SFTP", "Falha ao montar SFTP"},
+	"Failed to open SSH terminal": {"打开 SSH 终端失败", "SSHターミナルを開けませんでした", "Error al abrir la terminal SSH", "Falha ao abrir o terminal SSH"},
+	"Failed to unmount SFTP":      {"卸载 SFTP 失败", "SFTPのアンマウントに失敗しました", "Error al desmontar SFTP", "Falha ao desmontar SFTP"},
+	"Files":                       {"文件", "ファイル", "Archivos", "Arquivos"},
+	"General":                     {"通用", "一般", "General", "Geral"},
+	"Invalid IP prefix":           {"无效的 IP 前缀", "無効な IP プレフィックス", "Prefijo IP no válido", "Prefixo IP inválido"},
+	"Invalid URL":                 {"无效的网址", "無効な URL", "URL no válida", "URL inválida"},
+	"Invalid font size":           {"无效的字体大小", "無効なフォントサイズ", "Tamaño de fuente no válido", "Tamanho de fonte inválido"},
+	"Last handshake":              {"上次握手", "最後のハンドシェイク", "Último handshake", "Último handshake"},
+	"Last run":                    {"上次运行", "最終実行", "Última ejecución", "Última execução"},
+	"Last seen":                   {"上次在线", "最終確認", "Visto por última vez", "Visto pela última vez"},
+	"Light":                       {"浅色", "ライト", "Claro", "Claro"},
+	"Login Required":              {"需要登录", "ログインが必要です", "Inicio de sesión requerido", "Login necessário"},
+	"Mount":                       {"挂载", "マウント", "Montar", "Montar"},
+	"Mount Filesystem (SFTP)":     {"挂载文件系统 (SFTP)", "ファイルシステムをマウント (SFTP)", "Montar sistema de archivos (SFTP)", "Montar sistema de arquivos (SFTP)"},
+	"Mount SFTP on":               {"挂载 SFTP：", "SFTPをマウント:", "Montar SFTP en", "Montar SFTP em"},
+	"Mounted SFTP at":             {"已挂载 SFTP 到", "SFTPをマウントしました:", "SFTP montado en", "SFTP montado em"},
+	"Mounted at":                  {"已挂载于", "マウント先:", "Montado en", "Montado em"},
+	"Mounting…":                   {"正在挂载…", "マウント中…", "Montando…", "Montando…"},
+	"Mullvad Exit Nodes":          {"Mullvad 出口节点", "Mullvad出口ノード", "Nodos de salida Mullvad", "Nós de saída Mullvad"},
+	"NAT port mapping protocol":   {"NAT 端口映射协议", "NATポートマッピングプロトコル", "Protocolo de asignación de puertos NAT", "Protocolo de mapeamento de portas NAT"},
+	"Network Check":               {"检查网络", "ネットワークチェック", "Comprobación de red", "Verificação de rede"},
+	"Never":                       {"从不", "なし", "Nunca", "Nunca"},
+	"New Incoming File":           {"收到新的文件", "新しい受信ファイル", "Nuevo archivo entrante", "Novo arquivo recebido"},
+	"No":                          {"否", "いいえ", "No", "Não"},
+	"No addresses.":               {"没有地址。", "アドレスがありません。", "Sin direcciones.", "Nenhum endereço."},
+	"No advertised routes.":       {"没有宣告的路由。", "アドバタイズされたルートがありません。", "Sin rutas anunciadas.", "Nenhuma rota anunciada."},
+	"No incoming files.":          {"没有收到的文件。", "受信ファイルがありません。", "Sin archivos entrantes.", "Nenhum arquivo recebido."},
+	"No matching exit nodes":      {"没有匹配的出口节点", "一致する出口ノードがありません", "No hay nodos de salida coincidentes", "Nenhum nó de saída correspondente"},
+	"No matching peers":           {"没有匹配的对端", "一致するピアがありません", "No hay peers coincidentes", "Nenhum peer correspondente"},
+	"Not connected":               {"未连接", "未接続", "No conectado", "Não conectado"},
+	"Offline":                     {"离线", "オフライン", "Desconectado", "Offline"},
+	"Online":                      {"在线", "オンライン", "Conectado", "Online"},
+	"Open":                        {"打开", "開く", "Abrir", "Abrir"},
+	"Open Browser":                {"打开浏览器", "ブラウザを開く", "Abrir navegador", "Abrir navegador"},
+	"Open Browser to Login":       {"打开浏览器以登录", "ブラウザを開いてログイン", "Abrir navegador para iniciar sesión", "Abrir navegador para fazer login"},
+	"Open Folder":                 {"打开文件夹", "フォルダを開く", "Abrir carpeta", "Abrir pasta"},
+	"Open SSH Terminal":           {"打开 SSH 终端", "SSHターミナルを開く", "Abrir terminal SSH", "Abrir terminal SSH"},
+	"Open a browser to authenticate with Tailscale?": {"打开浏览器来完成 Tailscale 认证？", "ブラウザを開いてTailscaleで認証しますか？", "¿Abrir un navegador para autenticarse con Tailscale?", "Abrir um navegador para autenticar com o Tailscale?"},
+	"Options":                     {"选项", "オプション", "Opciones", "Opções"},
+	"Peers":                       {"对端", "ピア", "Peers", "Peers"},
+	"Port control protocol":       {"端口控制协议", "ポート制御プロトコル", "Protocolo de control de puertos", "Protocolo de controle de portas"},
+	"Preferences":                 {"首选项", "設定", "Preferencias", "Preferências"},
+	"Preferred DERP":              {"偏好的 DERP", "優先DERP", "DERP preferido", "DERP preferido"},
+	"Quit":                        {"退出", "終了", "Salir", "Sair"},
+	"Reconnect":                   {"重新连接", "再接続", "Reconectar", "Reconectar"},
+	"Remove":                      {"移除", "削除", "Quitar", "Remover"},
+	"Reset":                       {"重置", "リセット", "Restablecer", "Redefinir"},
+	"SFTP Mount Directory":        {"SFTP 挂载目录", "SFTPマウントディレクトリ", "Directorio de montaje SFTP", "Diretório de montagem SFTP"},
+	"SSH":                         {"SSH", "SSH", "SSH", "SSH"},
+	"SSH Terminal":                {"SSH 终端", "SSHターミナル", "Terminal SSH", "Terminal SSH"},
+	"SSH session disconnected":    {"SSH 会话已断开", "SSHセッションが切断されました", "Sesión SSH desconectada", "Sessão SSH desconectada"},
+	"SSH terminal is unavailable": {"SSH 终端不可用", "SSHターミナルを利用できません", "La terminal SSH no está disponible", "O terminal SSH não está disponível"},
+	"SSH terminal is unavailable because libghostty-vt.so could not be loaded": {"SSH 终端不可用，无法加载系统 libghostty-vt.so", "システムの libghostty-vt.so を読み込めないため SSH ターミナルを利用できません", "La terminal SSH no está disponible porque no se pudo cargar libghostty-vt.so", "O terminal SSH não está disponível porque não foi possível carregar libghostty-vt.so"},
+	"SSH to":                         {"SSH 连接到", "SSH接続:", "SSH a", "SSH para"},
+	"Save":                           {"保存", "保存", "Guardar", "Salvar"},
+	"Search peers":                   {"搜索对端", "ピアを検索", "Buscar peers", "Pesquisar peers"},
+	"Send directory\u2026":           {"发送目录…", "ディレクトリを送信…", "Enviar directorio…", "Enviar diretório…"},
+	"Send file":                      {"发送文件", "ファイルを送信", "Enviar archivo", "Enviar arquivo"},
+	"Send file(s) to\u2026":          {"发送文件到…", "ファイルを送信…", "Enviar archivo(s) a…", "Enviar arquivo(s) para…"},
+	"Send file\u2026":                {"发送文件…", "ファイルを送信…", "Enviar archivo…", "Enviar arquivo…"},
+	"Session closed":                 {"会话已关闭", "セッションが終了しました", "Sesión cerrada", "Sessão encerrada"},
+	"Set URL":                        {"设置链接", "URLを設定", "Establecer URL", "Definir URL"},
+	"Show":                           {"显示", "表示", "Mostrar", "Mostrar"},
+	"Show Offline Peers":             {"显示离线对端", "オフラインのピアを表示", "Mostrar peers desconectados", "Mostrar peers offline"},
+	"Switch account":                 {"切换账号", "アカウントを切り替え", "Cambiar de cuenta", "Trocar de conta"},
+	"Switching accounts":             {"正在切换账号", "アカウントを切り替え中", "Cambiando de cuenta", "Trocando de conta"},
+	"System":                         {"跟随系统", "システム", "Sistema", "Sistema"},
+	"Tailscale IPs":                  {"Tailscale IPs", "Tailscale IP", "IPs de Tailscale", "IPs do Tailscale"},
+	"Tailscale SSH":                  {"Tailscale SSH", "Tailscale SSH", "Tailscale SSH", "Tailscale SSH"},
+	"Tailscale SSH Check Required":   {"需要 Tailscale SSH 验证", "Tailscale SSHの確認が必要です", "Se requiere verificación de Tailscale SSH", "Verificação do Tailscale SSH necessária"},
+	"Tailscale Status":               {"Tailscale 状态", "Tailscaleの状態", "Estado de Tailscale", "Status do Tailscale"},
+	"Terminal & SFTP":                {"终端与 SFTP", "ターミナルとSFTP", "Terminal y SFTP", "Terminal e SFTP"},
+	"Terminal Font":                  {"终端字体", "ターミナルフォント", "Fuente de la terminal", "Fonte do terminal"},
+	"Theme":                          {"主题", "テーマ", "Tema", "Tema"},
+	"This machine":                   {"本机", "このマシン", "Esta máquina", "Esta máquina"},
+	"Unmount":                        {"卸载", "アンマウント", "Desmontar", "Desmontar"},
+	"Unmounting…":                    {"正在卸载…", "アンマウント中…", "Desmontando…", "Desmontando…"},
+	"Use Default":                    {"使用默认", "デフォルトを使用", "Usar Predeterminado", "Usar Padrão"},
+	"Use Exit Node":                  {"使用出口节点", "出口ノードを使用", "Usar nodo de salida", "Usar nó de saída"},
+	"Use Tray Icon":                  {"使用托盘图标", "トレイアイコンを使用", "Usar icono de bandeja", "Usar ícone da bandeja"},
+	"Use as exit node":               {"将它作为出口节点", "出口ノードとして使用", "Usar como nodo de salida", "Usar como nó de saída"},
+	"Use recommended exit node":      {"使用推荐的出口节点", "推奨の出口ノードを使用", "Usar nodo de salida recomendado", "Usar nó de saída recomendado"},
+	"User is not Tailscale Operator": {"用户不是 Tailscale 操作员", "ユーザーはTailscaleオペレーターではありません", "El usuario no es operador de Tailscale", "O usuário não é operador do Tailscale"},
+	"Username":                       {"用户名", "ユーザー名", "Nombre de usuario", "Nome de usuário"},
+	"Username cannot be empty":       {"用户名不能为空", "ユーザー名は空にできません", "El nombre de usuario no puede estar vacío", "O nome de usuário não pode estar vazio"},
+	"Waiting for Tailscale daemon…":  {"正在等待 Tailscale 守护进程…", "Tailscaleデーモンを待機中…", "Esperando al demonio de Tailscale…", "Aguardando o daemon do Tailscale…"},
+	"Working…":                       {"处理中…", "処理中…", "Procesando…", "Processando…"},
+	"Yes":                            {"是", "はい", "Sí", "Sim"},
+}

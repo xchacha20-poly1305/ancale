@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="tail-clip-off">
+      <path d="M 136 154
+               C 156 132, 185 138, 203 149
+               C 217 158, 232 148, 240 124
+               C 246 168, 224 220, 178 224
+               C 146 226, 124 202, 128 172
+               Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Dimmed sun rays (exact same coordinates as online) -->
+  <g stroke="#B5893D" stroke-width="14" stroke-linecap="round" fill="none">
+    <line x1="110.0" y1="42.0" x2="110.0" y2="22.0"/>
+    <line x1="159.5" y1="62.5" x2="173.6" y2="48.4"/>
+    <line x1="180.0" y1="112.0" x2="200.0" y2="112.0"/>
+    <line x1="110.0" y1="182.0" x2="110.0" y2="202.0"/>
+    <line x1="60.5" y1="161.5" x2="46.4" y2="175.6"/>
+    <line x1="40.0" y1="112.0" x2="20.0" y2="112.0"/>
+    <line x1="60.5" y1="62.5" x2="46.4" y2="48.4"/>
+  </g>
+
+  <!-- Dimmed fox tail (right tip peeks out past the storm cloud) -->
+  <g>
+    <path d="M 136 154
+             C 156 132, 185 138, 203 149
+             C 217 158, 232 148, 240 124
+             C 246 168, 224 220, 178 224
+             C 146 226, 124 202, 128 172
+             Z"
+          fill="#B87E36"/>
+    <path d="M 200 144
+             L 210 163
+             L 194 174
+             L 209 188
+             L 192 208
+             L 254 218
+             L 254 114
+             Z"
+          fill="#D9CEA8"
+          clip-path="url(#tail-clip-off)"/>
+    <path d="M 136 154
+             C 156 132, 185 138, 203 149
+             C 217 158, 232 148, 240 124
+             C 246 168, 224 220, 178 224
+             C 146 226, 124 202, 128 172
+             Z"
+          fill="none"
+          stroke="#8A5E29"
+          stroke-width="8.5"
+          stroke-linejoin="round"/>
+  </g>
+
+  <!-- Dimmed sun disc -->
+  <circle cx="110" cy="112" r="54" fill="#C9A54E" stroke="#8A5E29" stroke-width="8.5"/>
+
+  <!-- Dark flat storm cloud covering lower half, leaving right tail tip peeking out -->
+  <path d="M 52 224
+           C 30 224, 16 208, 16 188
+           C 16 170, 29 156, 47 153
+           C 53 132, 74 118, 98 118
+           C 122 118, 142 132, 148 151
+           C 154 147, 162 145, 170 145
+           C 192 145, 208 161, 208 183
+           C 208 206, 190 224, 166 224
+           Z"
+        fill="#60738A"
+        stroke="#364659"
+        stroke-width="8.5"
+        stroke-linejoin="round"/>
+</svg>

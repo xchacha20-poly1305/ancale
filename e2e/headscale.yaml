@@ -1,0 +1,30 @@
+server_url: http://127.0.0.1:8080
+listen_addr: 127.0.0.1:8080
+noise:
+  private_key_path: /run/noise.key
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+derp:
+  server:
+    enabled: true
+    region_id: 999
+    region_code: local
+    region_name: Local
+    stun_listen_addr: "127.0.0.1:3478"
+    private_key_path: /run/derp.key
+    automatically_add_embedded_derp_region: true
+    ipv4: 127.0.0.1
+  urls: []
+disable_check_updates: true
+database:
+  type: sqlite
+  sqlite:
+    path: /run/headscale.db
+dns:
+  magic_dns: true
+  base_domain: test.invalid
+  override_local_dns: false
+unix_socket: /run/headscale.sock
+taildrop:
+  enabled: true

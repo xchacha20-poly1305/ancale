@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ancale
+GenericName=Tailscale Client
+Exec=ancale %F
+Icon=ancale
+Terminal=false
+Categories=Network;
+Keywords=tailscale;vpn;
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
