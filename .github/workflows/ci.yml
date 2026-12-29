@@ -23,12 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache-dependency-path: |
-            go.sum
-            e2e/go.sum
+      - uses: ./.github/actions/go
       - name: Check formatting and scripts
         run: |
           git ls-files -z '*.go' | xargs -0 gofmt -l > "$RUNNER_TEMP/unformatted"
@@ -41,9 +36,7 @@ jobs:
           go vet ./...
           go -C e2e vet ./...
 
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
+      - uses: ./.github/actions/ghostty
       - name: Run all Go tests with Ghostty VT
         run: |
           go run dist/ghostty_lib.go linux-amd64 artifacts/lib/amd64/libghostty-vt.so
@@ -60,14 +53,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache-dependency-path: |
-            go.sum
-            e2e/go.sum
+      - uses: ./.github/actions/go
       - name: Run isolated Linux amd64 E2E
-        run: ./e2e/run.sh
+        uses: ./.github/actions/e2e
       - uses: actions/upload-artifact@v7
         if: always()
         with:

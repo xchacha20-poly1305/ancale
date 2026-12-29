@@ -1,0 +1,24 @@
+name: Prepare Ghostty VT
+description: Restore source archives and target libraries or install Zig to build missing targets.
+inputs:
+  targets:
+    description: Library set built by this job
+    default: linux-amd64
+  zig:
+    description: Zig version
+    default: '0.17.1'
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v6
+      id: ghostty
+      with:
+        path: artifacts/cache
+        key: ghostty-${{ runner.os }}-${{ runner.arch }}-${{ inputs.zig }}-${{ hashFiles('dist/ghostty_lib.go') }}-${{ inputs.targets }}
+        restore-keys: |
+          ghostty-${{ runner.os }}-${{ runner.arch }}-${{ inputs.zig }}-${{ hashFiles('dist/ghostty_lib.go') }}-
+    - uses: mlugg/setup-zig@v2
+      if: steps.ghostty.outputs.cache-hit != 'true'
+      with:
+        version: ${{ inputs.zig }}
+        use-cache: false

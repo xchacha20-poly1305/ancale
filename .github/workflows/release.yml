@@ -15,21 +15,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@v7
+      - uses: ./.github/actions/go
+      - uses: ./.github/actions/ghostty
         with:
-          go-version-file: go.mod
-          cache-dependency-path: |
-            go.sum
-            e2e/go.sum
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
+          targets: all
       - uses: goreleaser/goreleaser-action@v7
         with:
           version: v2.20.7
           args: release --clean --skip=publish ${{ github.event_name == 'workflow_dispatch' && '--snapshot' || '' }}
       - name: Exercise the installed amd64 package
-        run: ./e2e/run.sh artifacts/release/*amd64.deb
+        uses: ./.github/actions/e2e
+        with:
+          package: 'true'
       - uses: actions/upload-artifact@v7
         if: always()
         with:

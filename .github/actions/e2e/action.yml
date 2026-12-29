@@ -1,0 +1,34 @@
+name: Run isolated Linux E2E
+description: Cache the Docker image under the same Dockerfile digest as the Go runner.
+inputs:
+  package:
+    description: Test the release deb instead of building from source
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v6
+      id: image
+      with:
+        path: ${{ runner.temp }}/ancale-e2e.tar
+        key: ancale-e2e-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('e2e/Dockerfile') }}
+    - name: Load test image
+      if: steps.image.outputs.cache-hit == 'true'
+      shell: bash
+      run: docker image load --input "$RUNNER_TEMP/ancale-e2e.tar"
+    - name: Run tests
+      shell: bash
+      env:
+        TEST_PACKAGE: ${{ inputs.package }}
+      run: |
+        if [[ $TEST_PACKAGE == true ]]; then
+          ./e2e/run.sh artifacts/release/*amd64.deb
+        else
+          ./e2e/run.sh
+        fi
+    - name: Export test image
+      if: steps.image.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        digest=$(sha256sum e2e/Dockerfile)
+        docker image save --output "$RUNNER_TEMP/ancale-e2e.tar" "localhost/ancale-e2e:${digest%% *}"
