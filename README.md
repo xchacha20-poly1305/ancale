@@ -13,7 +13,7 @@ It communicates directly with `tailscaled`'s LocalAPI—without invoking the `ta
   - Built-in multi-tab SSH terminal powered by `libghostty-vt` with customizable font and color schemes (`System`, `Adwaita Dark`, `Adwaita Light`, `Solarized Dark`, `Nord`).
   - One-click SFTP filesystem mounting for SSH-enabled peers.
 - **Accounts & Control Server**: Switch between Tailscale profiles from the sidebar, configure a custom control server URL (such as Headscale), and run built-in network checks.
-- **Desktop Integration**: System tray icon and menu (`--hide-window` for background startup), adaptive Light/Dark Solar Amber theme (`System` / `Light` / `Dark`), and localization (`en`, `zh-Hans`, `ja`, `es`, `pt`).
+- **Desktop Integration**: System tray icon and menu (`-hide-window` for background startup), adaptive Light/Dark Solar Amber theme (`System` / `Light` / `Dark`), and localization (`en`, `zh-Hans`, `ja`, `es`, `pt`).
 
 ## Requirements
 
@@ -38,8 +38,11 @@ CGO_ENABLED=0 go build -o ancale ./cmd/ancale
 # Launch against the local tailscaled daemon
 ./ancale
 
+# Print the version and exit
+./ancale -version
+
 # Start minimized to the system tray
-./ancale --hide-window
+./ancale -hide-window
 ```
 
 To build release artifacts for Linux AMD64 and macOS (`arm64` and `amd64`) and verify build constraints (`CGO_ENABLED=0`, no `tailscale.com` dependencies):
@@ -47,6 +50,8 @@ To build release artifacts for Linux AMD64 and macOS (`arm64` and `amd64`) and v
 ```bash
 ./dist/build.sh
 ```
+
+A plain `go build` reports `dev`. The build script uses `git describe --tags --always --dirty` by default. Set `VERSION=1.2.3 ./dist/build.sh` to override it. GoReleaser injects the release or snapshot version into `main.version` automatically.
 
 ## Testing
 

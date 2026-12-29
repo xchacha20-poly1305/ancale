@@ -10,7 +10,7 @@ import dbus
 if not pathlib.Path("/run/ancale-test").is_file():
     raise SystemExit("Use e2e/run.sh")
 out = pathlib.Path(os.environ["OUT"])
-app = sp.Popen(["/run/ancale", "--hide-window"])
+app = sp.Popen(["/run/ancale", "-hide-window"])
 bus = dbus.SessionBus()
 time.sleep(3)
 name = next(n for n in bus.list_names() if n.startswith("org.kde.StatusNotifierItem-"))

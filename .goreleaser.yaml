@@ -9,14 +9,14 @@ builds:
     main: ./cmd/ancale
     binary: ancale
     env: [CGO_ENABLED=0]
-    flags: [-trimpath]
+    flags: [-trimpath, -ldflags='-w -s -buildid=']
     goos: [linux]
     goarch: [amd64, arm64]
   - id: mac
     main: ./cmd/ancale
     binary: ancale
     env: [CGO_ENABLED=0]
-    flags: [-trimpath]
+    flags: [-trimpath, -ldflags='-w -s -buildid=']
     goos: [darwin]
     goarch: [amd64, arm64]
 archives:

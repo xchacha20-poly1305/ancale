@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"flag"
+	"fmt"
 	"log"
 	"net/url"
 	"os"
@@ -23,6 +25,8 @@ import (
 	"github.com/xchacha20-poly1305/ancale/internal/taildrop"
 	"github.com/xchacha20-poly1305/ancale/internal/tailssh"
 )
+
+var version = "dev"
 
 type settings struct {
 	Tray, Offline, AutoSave, Recommended bool
@@ -75,6 +79,14 @@ type app struct {
 }
 
 func main() {
+	showVersion := flag.Bool("version", false, "Print the Ancale version and exit")
+	hideWindow := flag.Bool("hide-window", false, "Start with the window hidden in the system tray")
+	flag.Parse()
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
+
 	mygo.App.SetName("Ancale")
 	mygo.App.SetLanguages("en", "zh-Hans", "ja", "es", "pt")
 	if !mygo.App.RequestSingleInstanceLock() {
@@ -135,7 +147,7 @@ func main() {
 	a.termScheme.Set(a.terminalSchemeID())
 	// MyGo forwards only registered extensions from argv. Taildrop also
 	// accepts directories and files with no extension.
-	a.queue(filesFromArgs(os.Args[1:], ""))
+	a.queue(filesFromArgs(flag.Args(), ""))
 	mygo.App.OnOpenFiles(a.queue)
 	mygo.App.OnSecondInstance(func(args []string, wd string) {
 		a.queue(filesFromArgs(args, wd))
@@ -152,7 +164,7 @@ func main() {
 		a.unmountAllSFTP()
 	})
 	mygo.App.WhenReady(func() {
-		hidden := a.config.Tray && slices.Contains(os.Args[1:], "--hide-window") && len(a.opening) == 0
+		hidden := a.config.Tray && *hideWindow && len(a.opening) == 0
 		a.window = mygo.NewWindow(mygo.WindowOptions{
 			Title:     "Ancale",
 			Width:     940,

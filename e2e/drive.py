@@ -353,7 +353,7 @@ x("key", "ctrl+q")
 app.wait(timeout=5)
 os.environ["LANGUAGE"] = "zh_CN"
 os.environ["MYGO_LOCALE"] = "zh-Hans"
-app = sp.Popen(["/run/ancale", "--hide-window"])
+app = sp.Popen(["/run/ancale", "-hide-window"])
 time.sleep(3)
 snap("hidden")
 

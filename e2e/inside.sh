@@ -12,6 +12,11 @@ else
     cp /build/ancale /run/ancale
     export MYGO_GHOSTTY_VT=/usr/local/lib/libghostty-vt.so
 fi
+timeout 5 /run/ancale -version > "$OUT/ancale-version"
+if [[ -f /build/ancale.deb ]]; then
+    version=$(cat "$OUT/ancale-version")
+    [[ -n $version && $version != dev ]]
+fi
 ip link set lo up
 ip link add lab type dummy
 ip addr add 192.0.2.1/24 dev lab
