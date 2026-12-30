@@ -3,6 +3,7 @@ package main
 import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/xchacha20-poly1305/ancale/internal/icon"
 )
 
 func mustIcon(body string) *ui.SVG {
@@ -13,14 +14,16 @@ func mustIcon(body string) *ui.SVG {
 	))
 }
 
+var iconLogo = func() *ui.Bitmap {
+	logo, err := ui.DecodeBitmap(icon.PNG(true, 64))
+	if err != nil {
+		panic(err)
+	}
+	return logo
+}()
+
 // Embedded 1.75px linear SVG icons (24x24 viewBox, currentColor stroke).
 var (
-	// App brand mark: sun-mesh emblem (solar core + mesh nodes).
-	iconLogo = mustIcon(
-		`<circle cx="12" cy="12" r="4"/>` +
-			`<path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/>`,
-	)
-
 	// Navigation & devices.
 	iconLaptop = mustIcon(
 		`<rect x="3" y="4" width="18" height="12" rx="2"/>` +

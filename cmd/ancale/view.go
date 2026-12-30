@@ -72,17 +72,7 @@ func (a *app) sidebar() {
 			ui.Row().
 				Style(fill, style.Align(style.Center), style.Gap(9), style.Padding(2, 4)).
 				Children(func() {
-					ui.Box().Style(
-						style.Width(28),
-						style.Height(28),
-						style.Radius(8),
-						style.Background(colorNavActiveBg),
-						style.Align(style.Center),
-						style.Justify(style.Center),
-						style.NoShrink(true),
-					).Children(func() {
-						uiIcon(iconLogo, 16, style.TextColor(style.Palette.Accent))
-					})
+					ui.Image(iconLogo).Style(style.Width(28), style.Height(28), style.NoShrink(true))
 					ui.Text("Ancale").Style(style.FontSize(17), style.FontWeight(style.Bold))
 					ui.Spacer()
 					ui.Dynamic(func() {
